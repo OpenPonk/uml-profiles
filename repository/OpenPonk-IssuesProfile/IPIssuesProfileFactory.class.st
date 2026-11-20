@@ -13,24 +13,24 @@ Class {
 IPIssuesProfileFactory class >> reset [
 
 	<script>
-	profile := nil.
-	metaClassMap := nil
+	super reset
 ]
 
 { #category : 'actions' }
 IPIssuesProfileFactory >> classA [
+
 	<gtExample>
 	| classA |
 	classA := OPUMLClass new
-		name: 'A';
-		uuid: 'A'.
+		          name: 'A';
+		          uuid: 'A'.
 	OPUMLProperty new
 		name: 'width';
 		uuid: classA uuid , '-width';
 		owningClass: classA.
 	OPUMLProperty new
 		name: 'length';
-		uuid: classA uuid , '-reviewed';
+		uuid: classA uuid , '-length';
 		owningClass: classA.
 	^ classA
 ]
@@ -56,17 +56,18 @@ IPIssuesProfileFactory >> classB [
 
 { #category : 'actions' }
 IPIssuesProfileFactory >> createProfile [
-	| profile elementMetaclass associationMetaclass issueTag importedPackage packageImport |
+
+	| profile elementMetaclass issueTag importedPackage packageImport |
 	profile := OPUMLProfile new
-		name: 'IssuesProfile';
-		uuid: '_0';
-		URI: 'http://www.example.com/IssuesProfile/0.0';
-		implementationPackage: 'IssuesProfile';
-		implementationPrefix: 'IP'.
+		           name: 'IssuesProfile';
+		           uuid: '_0';
+		           URI: 'http://www.example.com/IssuesProfile/0.0';
+		           implementationPackage: 'OpenPonk-IssuesProfile';
+		           implementationPrefix: 'IP'.
 	importedPackage := OPUMLXMISpecsStorage umlMetamodel.
 	packageImport := OPUMLPackageImport new
-		uuid: '_packageImport.0';
-		importedPackage: importedPackage.
+		                 uuid: '_packageImport.0';
+		                 importedPackage: importedPackage.
 	profile packageImports add: packageImport.
 	profile metamodelReferences add: packageImport.
 	elementMetaclass := self metaClassNamed: 'Element'.
@@ -78,11 +79,9 @@ IPIssuesProfileFactory >> createProfile [
 		uuid: issueTag uuid , '-reviewed';
 		owningClass: issueTag;
 		type: (OPUMLPrimitiveType new name: 'Boolean');
-		defaultValue:
-			(OPUMLLiteralBoolean new
-				value: false;
-				uuid: issueTag uuid , '-reviewed-_defaultValue').
-	associationMetaclass := OPUMLClass new name: 'Association'.
+		defaultValue: (OPUMLLiteralBoolean new
+				 value: false;
+				 uuid: issueTag uuid , '-reviewed-_defaultValue').
 	^ profile
 ]
 
@@ -91,12 +90,10 @@ IPIssuesProfileFactory >> exampleModel [
 
 	<gtExample>
 	| model classA classB issueTag profile |
-	model := OPUmlExamples emptyModel.
+	model := OPUMLPackage new name: 'Empty Model'.
 	profile := self class profile.
-	model profileApplications add:
-		(OPUMLProfileApplication new appliedProfile: profile).
-	issueTag := profile ownedStereotype detect: [ :each | 
-		            each name = 'IssueTag' ].
+	model profileApplications add: (OPUMLProfileApplication new appliedProfile: profile).
+	issueTag := profile ownedStereotype detect: [ :each | each name = 'IssueTag' ].
 	classA := self classA.
 	classA applyStereotype: issueTag implementationClass new.
 	classB := self classB.
@@ -105,20 +102,4 @@ IPIssuesProfileFactory >> exampleModel [
 		add: classA;
 		add: classB.
 	^ model
-]
-
-{ #category : 'actions' }
-IPIssuesProfileFactory >> openExample [
-
-	<script: 'self new openExample'>
-	(OPProject openOnModel: self exampleModel)
-		showAllElementsInAllDiagrams
-]
-
-{ #category : 'actions' }
-IPIssuesProfileFactory >> openProfile [
-
-	<script: 'self new openProfile'>
-	(OPProject openOnModel: self class profile)
-		showAllElementsInAllDiagrams
 ]

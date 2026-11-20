@@ -17,5 +17,6 @@ OPUMLProfile >> implementationPrefix [
 
 { #category : '*OpenPonk-UML-Profiles' }
 OPUMLProfile >> implementationPrefix: aName [
-	^ self tagAt: #implementationPrefix put: aName
+
+	self tagAt: #implementationPrefix put: aName
 ]

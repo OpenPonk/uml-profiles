@@ -13,19 +13,19 @@ Class {
 ClClockProfileFactory class >> reset [
 
 	<script>
-	profile := nil.
-	metaClassMap := nil
+	super reset
 ]
 
 { #category : 'actions' }
 ClClockProfileFactory >> createProfile [
+
 	| profile classMetaclass clock clockPair |
 	profile := OPUMLProfile new
-		name: 'Clock';
-		uuid: '_0';
-		URI: 'http://www.example.com/Clock/0.1';
-		implementationPackage: 'ClockProfile';
-		implementationPrefix: 'Cl'.
+		           name: 'Clock';
+		           uuid: '_0';
+		           URI: 'http://www.example.com/Clock/0.1';
+		           implementationPackage: 'OpenPonk-ClockProfile';
+		           implementationPrefix: 'Cl'.
 	classMetaclass := self metaClassNamed: 'Class'.
 	clockPair := self newStereotype: 'Clock' to: classMetaclass.
 	profile packagedElements addAll: clockPair.
@@ -35,11 +35,6 @@ ClClockProfileFactory >> createProfile [
 		uuid: clock uuid , '-osVersion';
 		owningClass: clock;
 		type: (OPUMLPrimitiveType new name: 'String').
-	"OPUMLProperty new
-		name: 'startOperation';
-		uuid: clock uuid , '-startOperation';
-		owningClass: clock;
-		type: (OPUMLClass new name: 'Operation')."
 	OPUMLProperty new
 		name: 'posixCompliant';
 		uuid: clock uuid , '-posixCompliant';
@@ -54,37 +49,11 @@ ClClockProfileFactory >> modelWithAppliedStereotype [
 
 	<gtExample>
 	| model class profile |
-	model := OPUmlExamples emptyModel.
+	model := OPUMLPackage new name: 'Empty Model'.
 	profile := self class profile.
-	model profileApplications add:
-		(OPUMLProfileApplication new appliedProfile: profile).
+	model profileApplications add: (OPUMLProfileApplication new appliedProfile: profile).
 	class := OPUMLClass new name: 'StopWatch'.
-	class applyStereotype:
-		(profile packagedElements detect: [ :each | each name = 'Clock' ])
-			implementationClass new.
+	class applyStereotype: (profile packagedElements detect: [ :each | each name = 'Clock' ]) implementationClass new.
 	model packagedElements add: class.
 	^ model
-]
-
-{ #category : 'instance creation' }
-ClClockProfileFactory >> openExample [
-
-	<script: 'self new openExample'>
-	(OPProject openOnModel: self modelWithAppliedStereotype)
-		showAllElementsInAllDiagrams
-]
-
-{ #category : 'instance creation' }
-ClClockProfileFactory >> openProfile [
-
-	<script: 'self new openProfile'>
-	(OPProject openOnModel: self class profile)
-		showAllElementsInAllDiagrams
-]
-
-{ #category : 'instance creation' }
-ClClockProfileFactory >> reset [
-
-	<script: 'self reset'>
-	self class reset
 ]

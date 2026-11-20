@@ -3,7 +3,7 @@ I represent the 'IssueTag' stereotype applied to a UML Element. I track whether 
 "
 Class {
 	#name : 'IPIssueTag',
-	#superclass : 'OPUMLElement',
+	#superclass : 'OPUMLMetaElement',
 	#instVars : [
 		'base_Element',
 		'reviewed'
@@ -29,6 +29,18 @@ IPIssueTag >> base_Element: anElement [
 		otherSelector: #extension_IssueTag
 		updateFrom: oldElement
 		to: anElement
+]
+
+{ #category : 'initialization' }
+IPIssueTag >> initializeDirectGeneralizations [
+
+	directGeneralizations := #(  )
+]
+
+{ #category : 'initialization' }
+IPIssueTag >> initializeSharedGeneralizations [
+
+	sharedGeneralizations at: #IssueTag put: self
 ]
 
 { #category : 'accessing' }

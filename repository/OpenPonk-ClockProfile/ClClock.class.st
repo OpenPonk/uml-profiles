@@ -3,7 +3,7 @@ I represent the 'Clock' stereotype applied to a UML Class. I extend the base mod
 "
 Class {
 	#name : 'ClClock',
-	#superclass : 'Object',
+	#superclass : 'OPUMLMetaElement',
 	#instVars : [
 		'osVersion',
 		'posixCompliant',
@@ -30,6 +30,18 @@ ClClock >> base_Class: aClass [
 		otherSelector: #extension_Clock
 		updateFrom: oldClass
 		to: aClass
+]
+
+{ #category : 'initialization' }
+ClClock >> initializeDirectGeneralizations [
+
+	directGeneralizations := #(  )
+]
+
+{ #category : 'initialization' }
+ClClock >> initializeSharedGeneralizations [
+
+	sharedGeneralizations at: #Clock put: self
 ]
 
 { #category : 'accessing' }

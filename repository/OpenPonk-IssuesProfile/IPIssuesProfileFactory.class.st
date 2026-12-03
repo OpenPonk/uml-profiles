@@ -73,7 +73,6 @@ IPIssuesProfileFactory >> createProfile [
 	elementMetaclass := self metaClassNamed: 'Element'.
 	profile packagedElements addAll: (self newStereotype: #IssueTag to: elementMetaclass).
 	issueTag := profile packagedElements detect: [ :e | e name = #IssueTag ].
-	issueTag profile: profile.
 	OPUMLProperty new
 		name: 'reviewed';
 		uuid: issueTag uuid , '-reviewed';

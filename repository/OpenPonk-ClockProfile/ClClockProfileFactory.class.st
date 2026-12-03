@@ -40,7 +40,6 @@ ClClockProfileFactory >> createProfile [
 		uuid: clock uuid , '-posixCompliant';
 		owningClass: clock;
 		type: (OPUMLPrimitiveType new name: 'Boolean').
-	profile ownedStereotype do: [ :each | each profile: profile ].
 	^ profile
 ]
 

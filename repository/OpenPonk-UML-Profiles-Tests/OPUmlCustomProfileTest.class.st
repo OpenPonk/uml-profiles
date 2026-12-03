@@ -127,8 +127,8 @@ OPUmlCustomProfileTest >> testStereotypeImplementationClassAndName [
 		           yourself.
 	stereotype := OPUMLStereotype new
 		              name: 'Clock';
-		              profile: profile;
 		              yourself.
+	profile packagedElements add: stereotype.
 	self assert: stereotype implementationClassName equals: #ClClock.
 	self assert: stereotype implementationClass identicalTo: ClClock.
 

@@ -1,5 +1,6 @@
 {
 	"include" : [
-		{ "repository" : "OpenPonk/ontouml-profile", "build-dependent" : true }
+		{ "repository" : "OpenPonk/ontouml-profile", "build-dependent" : true },
+		{ "repository" : "OpenPonk/uml-bootstrap-generator", "branch" : "master", "build-dependent" : false }
 	]
 }
